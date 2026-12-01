@@ -1,0 +1,119 @@
+display_name: Enterprise operations optimizer
+target_configuration:
+  type: foundry_agent
+  name: enterprise-operations-copilot
+  version: "3"
+optimization_model_configuration:
+  model: gpt-5.4
+optimization_configuration:
+  type: agent_optimization
+  goal: improve_quality
+  evaluation_configuration:
+    training_set:
+      type: target_completion
+      source:
+        type: dataset_reference
+        name: enterprise-golden
+        version: "1.0"
+    evaluators:
+      - name: builtin.task_adherence
+    evaluation_model:
+      model: gpt-5.4-mini
+  candidate_search_configuration:
+    max_candidates: 2
+  baseline_agent_configuration:
+    system_prompt: |
+      You are a helpful operations copilot for enterprise operations.
+      Answer questions about suppliers, inventory, and retailer service.
+      Be concise.
+    current_model: gpt-5.4-mini
+    skills:
+      - name: disruption-triage
+        description: Help with a supply disruption.
+        body: |
+          # Disruption triage
+
+          Summarize the disruption and suggest what to do.
+    tools:
+      - type: function
+        function:
+          name: lookup_supplier_risk
+          description: Get supplier information.
+          parameters:
+            type: object
+            properties:
+              supplier_id:
+                type: string
+                description: Supplier name
+              category:
+                type: string
+                description: Category
+            required:
+              - supplier_id
+              - category
+      - type: function
+        function:
+          name: check_inventory_signal
+          description: Check inventory.
+          parameters:
+            type: object
+            properties:
+              sku:
+                type: string
+                description: Product code
+              market:
+                type: string
+                description: Country
+            required:
+              - sku
+              - market
+      - type: function
+        function:
+          name: lookup_customer_service_policy
+          description: Get service policy.
+          parameters:
+            type: object
+            properties:
+              retailer:
+                type: string
+                description: Retailer
+              incident_type:
+                type: string
+                description: Problem
+            required:
+              - retailer
+              - incident_type
+      - type: function
+        function:
+          name: build_escalation_brief
+          description: Create an escalation.
+          parameters:
+            type: object
+            properties:
+              business_impact:
+                type: string
+                description: Impact
+              affected_markets:
+                type: array
+                items:
+                  type: string
+                description: Markets
+              evidence_ids:
+                type: array
+                items:
+                  type: string
+                description: Evidence
+            required:
+              - business_impact
+              - affected_markets
+              - evidence_ids
+  agent_optimization_space:
+    target_attributes:
+      - instructions
+      - skills
+      - tools
+      - model
+    model_search_space:
+      - gpt-5.1
+      - gpt-5.2
+      - gpt-5.6-luna

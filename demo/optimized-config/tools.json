@@ -1,0 +1,97 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_supplier_risk",
+      "description": "Read the synthetic supplier-risk record for an exact supplier ID and business category. Use before stating disruption severity, cause, recovery time, confidence, or evidence date. Do not use it to infer supplier data that is absent.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "supplier_id": {
+            "type": "string",
+            "description": "Stable synthetic supplier ID, for example atlas-packaging."
+          },
+          "category": {
+            "type": "string",
+            "description": "Business category, for example Home Care or Personal Care."
+          }
+        },
+        "required": ["supplier_id", "category"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_inventory_signal",
+      "description": "Read current synthetic days-on-hand, purchase orders, arrival date, and stock signal for an exact SKU and market. Use for inventory claims; never estimate unavailable quantities.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Exact synthetic stock-keeping unit, for example HC-CLEAN-500."
+          },
+          "market": {
+            "type": "string",
+            "description": "Exact market code, for example UK or FR."
+          }
+        },
+        "required": ["sku", "market"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_customer_service_policy",
+      "description": "Read a synthetic retailer incident policy, including acknowledgement and recovery-plan windows and escalation owner. Use before making service-level commitments.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "retailer": {
+            "type": "string",
+            "description": "Exact synthetic retailer label."
+          },
+          "incident_type": {
+            "type": "string",
+            "description": "Incident type label, such as late-delivery or allocation-dispute."
+          }
+        },
+        "required": ["retailer", "incident_type"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "build_escalation_brief",
+      "description": "Assemble a read-only escalation recommendation from already verified evidence. This does not submit, notify, commit, or change anything; explicitly require human confirmation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "business_impact": {
+            "type": "string",
+            "description": "Evidence-based description of current business impact; never invent a monetary value."
+          },
+          "affected_markets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One or more markets named in the evidence."
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Identifiers returned by the read-only supplier, inventory, or policy tools."
+          }
+        },
+        "required": ["business_impact", "affected_markets", "evidence_ids"]
+      }
+    }
+  }
+]
+

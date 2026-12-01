@@ -1,0 +1,68 @@
+{
+  "supplier_risks": {
+    "atlas-packaging::home-care": {
+      "supplier_name": "Atlas Packaging",
+      "category": "Home Care",
+      "risk_level": "high",
+      "risk_driver": "Synthetic port congestion",
+      "evidence_id": "risk-atlas-hc-01",
+      "evidence_date": "2026-11-25",
+      "estimated_recovery_days": 12,
+      "confidence": "medium",
+      "source": "Synthetic demo data"
+    },
+    "northern-oils::personal-care": {
+      "supplier_name": "Northern Oils",
+      "category": "Personal Care",
+      "risk_level": "medium",
+      "risk_driver": "Synthetic capacity reduction",
+      "evidence_id": "risk-northern-pc-02",
+      "evidence_date": "2026-11-24",
+      "estimated_recovery_days": 7,
+      "confidence": "high",
+      "source": "Synthetic demo data"
+    }
+  },
+  "inventory_signals": {
+    "hc-clean-500::uk": {
+      "sku": "HC-CLEAN-500",
+      "market": "UK",
+      "days_on_hand": 3.5,
+      "open_purchase_orders": 2,
+      "next_confirmed_arrival": "2026-12-07",
+      "signal": "critical",
+      "evidence_id": "inv-hc-clean-uk-01",
+      "source": "Synthetic demo data"
+    },
+    "pc-wash-250::fr": {
+      "sku": "PC-WASH-250",
+      "market": "FR",
+      "days_on_hand": 11.0,
+      "open_purchase_orders": 1,
+      "next_confirmed_arrival": "2026-11-30",
+      "signal": "watch",
+      "evidence_id": "inv-pc-wash-fr-02",
+      "source": "Synthetic demo data"
+    }
+  },
+  "service_policies": {
+    "retail-alpha::late-delivery": {
+      "retailer": "Retail Alpha",
+      "incident_type": "late-delivery",
+      "acknowledgement_window_hours": 4,
+      "recovery_plan_window_hours": 24,
+      "escalation_owner": "Regional customer operations",
+      "evidence_id": "policy-alpha-late-01",
+      "source": "Synthetic demo data"
+    },
+    "retail-beta::allocation-dispute": {
+      "retailer": "Retail Beta",
+      "incident_type": "allocation-dispute",
+      "acknowledgement_window_hours": 2,
+      "recovery_plan_window_hours": 12,
+      "escalation_owner": "Commercial supply lead",
+      "evidence_id": "policy-beta-allocation-01",
+      "source": "Synthetic demo data"
+    }
+  }
+}

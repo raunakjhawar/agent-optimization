@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: enterprise-agent-optimizer-demo
+requiredVersions:
+    azd: '>=1.37.0'
+    extensions:
+        azure.ai.evaluations: '>=1.0.0-beta.2'
+        microsoft.foundry: '>=1.2.0'
+services:
+    enterprise-operations-copilot:
+        codeConfiguration:
+            dependencyResolution: remote_build
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "1"
+                memory: 2Gi
+        description: Read-only supply and customer-service agent used to demonstrate Foundry Agent Optimizer.
+        displayName: Enterprise Operations Copilot
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${MODEL_DEPLOYMENT_NAME}
+            OPTIMIZATION_LOCAL_DIR: .agent_configs
+            PYTHONNOUSERSITE: "1"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: enterprise-operations-copilot
+        project: .
+        protocols:
+            - protocol: responses
+              version: 2.0.0
+    enterprise-operations-copilot-evals:
+        $ref: ./evals/azure.eval.yaml
+        host: azure.ai.eval
+        uses:
+            - enterprise-operations-copilot
+    enterprise-experience-lab:
+        codeConfiguration:
+            dependencyResolution: remote_build
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "1"
+                memory: 2Gi
+        description: Authored supplier-to-retailer recovery reference with revised instructions, skill, tool descriptions and model; not an optimizer winner.
+        displayName: Enterprise Operations Experience Lab
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: gpt-5.2
+            OPTIMIZATION_LOCAL_DIR: .agent_configs/experience
+            OPTIMIZATION_CANDIDATE_ID: recovery-reference
+            PYTHONNOUSERSITE: "1"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: enterprise-experience-lab
+        project: .
+        protocols:
+            - protocol: responses
+              version: 2.0.0

@@ -1,0 +1,15 @@
+datasets:
+  - name: enterprise-golden
+    file: ./enterprise-golden.jsonl
+evals:
+  - name: enterprise-optimizer-eval
+    description: Basic quality evaluation for enterprise-operations-copilot
+    dataset: enterprise-golden
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.4-mini
+    target:
+      type: agent
+      name: enterprise-operations-copilot
